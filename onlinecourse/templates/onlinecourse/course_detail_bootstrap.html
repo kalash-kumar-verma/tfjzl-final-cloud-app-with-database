@@ -83,7 +83,9 @@
 
             <div id="exam" class="collapse mt-3">
 
-                <form id="questionform" method="post">
+                <form id="questionform"
+      action="{% url 'onlinecourse:submit' course.id %}"
+      method="post">
                     {% csrf_token %}
 
                     {% for question in course.question_set.all %}
